@@ -1,0 +1,17 @@
+const {test, expect} =require('@playwright/test')
+
+test("Waitforloadstate", async function ({page}) {
+
+    await page.goto("https://freelance-learn-automation.vercel.app/login")
+
+    await page.getByText("New user? Signup").click()
+
+    //Wait for loadstate
+    await page.waitForLoadState("networkidle")
+
+    const count = await page.locator("//input[@type='checkbox']").count()
+
+    expect(count).toBe(6)
+    
+
+})
